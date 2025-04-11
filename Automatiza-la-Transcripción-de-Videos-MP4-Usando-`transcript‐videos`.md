@@ -1,4 +1,17 @@
-La transcripción automática de videos es una tarea cada vez más requerida, especialmente en entornos educativos, de documentación o análisis audiovisual. En este artículo presentaremos una forma eficiente y sencilla de transcribir múltiples archivos de video en formato `.mp4` utilizando la herramienta [transcript-videos](https://github.com/JonDotsoy/transcript-videos), integrándola con un script automatizado que recorre múltiples directorios.
+¿Necesitas transcribir grandes volúmenes de videos de forma automática y local? Esta guía te presenta una solución práctica y sencilla basada en el proyecto [transcript-videos](https://github.com/JonDotsoy/transcript-videos), que te permite convertir archivos `.mp4` en texto utilizando el poder de Whisper, una herramienta de inteligencia artificial especializada en reconocimiento de voz.
+
+> ⚠️ Esta no es una solución definitiva o universal, pero sí es una excelente alternativa si buscas autonomía, precisión multilingüe y soporte para videos largos o con ruido de fondo.
+
+Entre sus principales ventajas se destacan:
+
+- **Soporte para múltiples idiomas** dentro de un mismo video.
+- **Buen rendimiento en ambientes con ruido** gracias a Whisper.
+- **Alta precisión** comparada con herramientas tradicionales de dictado.
+- **Ideal para videos extensos**, sin depender de servicios externos.
+
+Sin embargo, también tiene sus **limitaciones**, como la dependencia de varias herramientas, la falta de identificación de hablantes, o el hecho de que solo procesa archivos `.mp4`.
+
+En esta guía aprenderás cómo poner en marcha esta solución en tu entorno local, cómo automatizar la transcripción de múltiples videos y qué debes tener en cuenta al momento de implementarla.
 
 ## 🧰 Requisitos previos
 
@@ -115,19 +128,6 @@ El script recorrerá cada directorio, detectará los archivos `.mp4`, y para cad
 1. Extraerá el audio en formato `.wav` usando `ffmpeg`.
 2. Generará una transcripción en texto plano mediante `make transcript-mp4`.
 3. Guardará un informe detallado de la ejecución con la fecha y hora exacta.
-
-## 📌 Ventajas de este enfoque
-
-- **Automatización total**: Ideal para lotes grandes de archivos.
-- **Trazabilidad**: Cada ejecución queda registrada en un archivo de reporte.
-- **Evita duplicados**: Si una transcripción ya existe, el archivo será ignorado.
-- **Modularidad**: Puede adaptarse fácilmente a nuevos directorios o formatos de audio.
-
-## 📝 Conclusión
-
-Este flujo de trabajo es una solución poderosa para quienes necesitan convertir de manera rápida y organizada videos a texto. Combinando la herramienta `transcript-videos` con un script shell, se logra una automatización efectiva, escalable y clara.
-
-Esta metodología es ideal para investigadores, documentalistas, creadores de contenido y desarrolladores que buscan una solución reproducible para procesar archivos de video localmente.
 
 ## ⚠️ Limitaciones y Consideraciones
 
