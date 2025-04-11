@@ -129,6 +129,38 @@ El script recorrerá cada directorio, detectará los archivos `.mp4`, y para cad
 2. Generará una transcripción en texto plano mediante `make transcript-mp4`.
 3. Guardará un informe detallado de la ejecución con la fecha y hora exacta.
 
+## 📝 ¿Qué ocurre después de ejecutar el script?
+
+Una vez ejecutado el script, se crea automáticamente un archivo `.txt` para cada video procesado. Estos archivos se almacenan en el directorio `./transcripts`, y contienen la transcripción completa del audio extraído de cada archivo `.mp4`.
+
+Cada transcripción se guarda con el mismo nombre del archivo de video original, pero con extensión `.txt`. Por ejemplo, si se procesa un video llamado `entrevista_lideres.mp4`, el resultado será:
+
+```
+./transcripts/entrevista_lideres.txt
+```
+
+### 📄 Ejemplo de archivo de transcripción generado
+
+El contenido del archivo sigue un formato consistente y legible, con marca de tiempo y texto separado por tabulación (`\t`). Un ejemplo sería el siguiente:
+
+```
+[00:00 - 00:04]	 Hola a todos, bienvenidos a una nueva edición de nuestro programa semanal.
+[00:04 - 00:07]	 Hoy conversaremos con líderes del sector tecnológico sobre innovación y futuro digital.
+[00:07 - 00:12]	 Recuerden que pueden seguirnos en nuestras redes sociales y dejar sus preguntas en el chat en vivo.
+```
+
+Este formato incluye:
+
+- **Intervalo de tiempo en minutos y segundos**, claramente delimitado.
+- **Separador tipo tabulación (`\t`)** para facilitar el parsing automático o procesamiento por otras herramientas.
+- **Texto continuo**, sin identificación de locutores ni puntuación compleja.
+
+Este resultado puede ser utilizado para:
+
+- Generar subtítulos simples.
+- Indexar contenido de video para búsqueda textual.
+- Realizar análisis posterior o revisión editorial.
+
 ## ⚠️ Limitaciones y Consideraciones
 
 Aunque esta solución es robusta y práctica, es importante considerar algunas limitaciones técnicas antes de adoptarla en producción:
